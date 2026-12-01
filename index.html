@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020308">
+  <meta name="description" content="MC — شركة برمجيات متخصصة في تصميم وتطوير مواقع الويب الحديثة.">
+  <title>MC | تصميم وتطوير المواقع</title>
+  <meta property="og:title" content="MC | تصميم وتطوير المواقع">
+  <meta property="og:description" content="مواقع شركات ومتاجر وأنظمة مخصصة.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="img/mainlogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip" href="#main">تخطي إلى المحتوى</a>
+  <header class="site-header" id="header">
+    <div class="wrap header">
+      <a class="brand" href="#main" aria-label="MC"><span class="mark"><img src="img/mainlogo.png" alt=""></span></a>
+      <nav id="nav" aria-label="التنقل الرئيسي">
+        <a href="#work">أعمالنا</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+      <a class="btn btn-line header-cta" href="#contact">ابدأ مشروعك</a>
+      <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <canvas id="circuit" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <div class="emblem"><img src="img/mainlogo.png" alt="شعار MC"></div>
+        <h1>نبني مواقع <span>تليق بفكرتك</span></h1>
+        <p>MC شركة برمجيات متخصصة في تصميم وتطوير مواقع الويب، من صفحات الشركات والمتاجر إلى المواقع المخصصة.</p>
+        <div class="actions">
+          <a class="btn btn-fill" href="#work">شاهد أعمالنا</a>
+          <a class="btn btn-line" href="https://wa.me/201274277202?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9." target="_blank" rel="noopener">تواصل معنا</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section work" id="work">
+      <div class="wrap heading reveal">
+        <div>
+          <h2>أعمالنا</h2>
+          <p class="lead">مشاريع حقيقية تقدر تفتحها وتجربها بنفسك.</p>
+        </div>
+        <button class="btn btn-line" id="pause" type="button" aria-pressed="false">إيقاف الحركة</button>
+      </div>
+      <div class="rows" id="rows"></div>
+      <noscript><p class="wrap">فعّل JavaScript لعرض المشاريع.</p></noscript>
+    </section>
+
+    <section class="wrap section reveal" id="services">
+      <h2>خدماتنا</h2>
+      <p class="lead">سواء كنت تبدأ من الصفر أو تريد تطوير موقع موجود.</p>
+      <div class="services">
+        <article class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><h3>تصميم مواقع</h3><p>مواقع شركات، صفحات تعريفية، بروفايلات أعمال وصفحات هبوط.</p></article>
+        <article class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3>تطوير الواجهات</h3><p>تحويل التصميم إلى واجهة سريعة ومنظمة بتقنيات الويب الحديثة.</p></article>
+        <article class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><h3>مواقع مخصصة</h3><p>خصائص وحلول حسب طريقة عملك، بدل قالب جاهز لا يناسبك.</p></article>
+        <article class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><h3>تطوير وتحسين</h3><p>تعديل المواقع الموجودة وتحسين الواجهة وترتيب المحتوى.</p></article>
+        <article class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="13" height="11" rx="1.5"/><rect x="16" y="9" width="6" height="11" rx="1.5"/><path d="M6 20h6"/></svg><h3>توافق الشاشات</h3><p>الموقع مريح على الهاتف والتابلت والكمبيوتر.</p></article>
+        <article class="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><h3>إطلاق ونشر</h3><p>مساعدة في تجهيز الملفات والدومين والاستضافة.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section reveal" id="about">
+      <h2>من نحن؟</h2>
+      <p class="about">MC تحوّل الأفكار والأنشطة التجارية إلى تجارب ويب احترافية. نهتم بالواجهة مثلما نهتم بالكود، وهدفنا موقع يخدم شغلك فعلًا.</p>
+      <ol class="steps">
+        <li><h3>التصميم</h3><p>شكل يناسب نشاطك وهويتك.</p></li>
+        <li><h3>التطوير</h3><p>كود منظم وسريع وقابل للتطوير.</p></li>
+        <li><h3>الإطلاق</h3><p>دومين واستضافة وموقع جاهز.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap section reveal" id="contact">
+      <div class="contact">
+        <div class="contact-copy">
+          <h2>عندك فكرة لموقع؟</h2>
+          <p>اختر نوع المشروع واكتب فكرتك باختصار، وهتفتح لك رسالة واتساب جاهزة للإرسال.</p>
+          <a class="phone" href="tel:+201274277202"><bdi dir="ltr">+20 127 427 7202</bdi></a>
+        </div>
+        <form id="brief">
+          <fieldset>
+            <legend>نوع المشروع</legend>
+            <div class="choices">
+              <label><input type="radio" name="type" value="موقع شركة" checked><span>موقع شركة</span></label>
+              <label><input type="radio" name="type" value="متجر إلكتروني"><span>متجر إلكتروني</span></label>
+              <label><input type="radio" name="type" value="سيستم مخصص"><span>سيستم مخصص</span></label>
+              <label><input type="radio" name="type" value="تطوير موقع موجود"><span>تطوير موقع موجود</span></label>
+            </div>
+          </fieldset>
+          <label for="idea">فكرتك</label>
+          <textarea id="idea" name="idea" rows="4" maxlength="600" placeholder="مثال: محتاج متجر لعرض المنتجات واستقبال الطلبات"></textarea>
+          <button class="btn btn-fill" type="submit">إرسال على واتساب</button>
+          <noscript><a class="btn btn-line" href="https://wa.me/201274277202">تواصل على واتساب</a></noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>MC — Web &amp; Software Solutions</span>
+    <span>© <span id="year"></span> جميع الحقوق محفوظة</span>
+    <a href="#main">العودة للأعلى</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
