@@ -23,6 +23,30 @@ const projects = [
     description: "متجر بتصميم مخصوص لبيع الهواتف والجرابات.",
     image: "img/3.PNG",
     url: "https://malikat-el-iphone.7oka12345678910.workers.dev"
+  },
+  {
+    title: "COOL_Ai",
+    description: "موديل ذكاء اصطناعي يرد علي اي شئ متوفر في وضع بناء لبناء مواقع بمجرد رسالة واحده .. متوقف حاليا للإستخدام الطبيعي .. معروض بيع الكود المصدري بقيمة : 2000€.",
+    image: "img/4.png",
+    url: "https://coolai.crstudio911.workers.dev"
+  },
+  {
+    title: "smart-chemistry",
+    description: "منصة مستر إسلام البروف للكيمياء",
+    image: "img/cs.png",
+    url: "https://smart-chemistry.pages.dev/"
+  },
+  {
+    title: "POP",
+    description: "ادوات متعددة لجميع المجالات يوجد بوابات و الموقع يولد مفاتيح API للإستخدام البرمجي الخارجي .. غير متاحه للإستخدام بسبب عرض بيع الكود المصدري بقيمة : 5000€",
+    image: "img/POP.png",
+    url: "https://pop.crstudio911.workers.dev/"
+  },
+  {
+    title: "SIRB_Ai",
+    description: "منصه متكامله لصنع صور و فيديوهات تسويقيه واحترافيه بواسطة الذكاء الاصطناعي",
+    image: "img/S.png",
+    url: "https://sirb-ai.crstudio911.workers.dev/"
   }
 ];
 
@@ -216,6 +240,7 @@ const reveal = new IntersectionObserver(entries => {
     reveal.unobserve(entry.target);
   });
 }, { threshold: 0.08 });
+document.documentElement.classList.add("js");
 document.querySelectorAll(".reveal").forEach(node => reveal.observe(node));
 
 document.querySelectorAll(".service").forEach(card => {
