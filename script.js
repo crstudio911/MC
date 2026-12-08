@@ -61,10 +61,7 @@ function element(tag, className, text) {
 }
 
 function createCard(project) {
-  const card = element("a", "card");
-  card.href = project.url;
-  card.target = "_blank";
-  card.rel = "noopener noreferrer";
+  const card = element("article", "card");
 
   const media = element("div", "card-media");
   const image = element("img", project.fit === "contain" ? "contain" : "");
@@ -73,15 +70,39 @@ function createCard(project) {
   image.src = project.image;
   media.append(image);
 
+  const link = element("a", "card-link", "زيارة الموقع");
+  link.href = project.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+
+  const more = element("button", "card-more", "المزيد");
+  more.type = "button";
+  more.hidden = true;
+  more.setAttribute("aria-expanded", "false");
+  more.addEventListener("click", () => {
+    const open = card.classList.toggle("open");
+    more.setAttribute("aria-expanded", String(open));
+    more.textContent = open ? "أقل" : "المزيد";
+    I18N.apply(more);
+    const row = card.closest(".row");
+    row.classList.toggle("held", Boolean(row.querySelector(".card.open")));
+  });
+
+  const actions = element("div", "card-actions");
+  actions.append(link, more);
+
   const body = element("div", "card-body");
-  body.append(
-    element("h3", "", project.title),
-    element("p", "", project.description),
-    element("span", "card-link", "زيارة الموقع")
-  );
+  body.append(element("h3", "", project.title), element("p", "", project.description), actions);
 
   card.append(media, body);
   return card;
+}
+
+function fitCards() {
+  document.querySelectorAll(".card").forEach(card => {
+    const text = card.querySelector("p");
+    card.querySelector(".card-more").hidden = !card.classList.contains("open") && text.scrollHeight <= text.clientHeight + 2;
+  });
 }
 
 const rows = document.getElementById("rows");
@@ -92,7 +113,7 @@ function createGroup(list, repeat, duplicate) {
   for (let round = 0; round < repeat; round++) {
     list.forEach(project => {
       const card = createCard(project);
-      if (duplicate || round > 0) card.tabIndex = -1;
+      if (duplicate || round > 0) card.querySelectorAll("a, button").forEach(node => node.tabIndex = -1);
       group.append(card);
     });
   }
@@ -101,7 +122,9 @@ function createGroup(list, repeat, duplicate) {
 
 function renderRows() {
   if (!projects.length) return;
-  const cardWidth = Math.min(400, Math.max(260, window.innerWidth * 0.32)) + 24;
+  const cardWidth = window.matchMedia("(max-width: 720px)").matches
+    ? Math.min(232, window.innerWidth * 0.64) + 14
+    : Math.min(400, Math.max(260, window.innerWidth * 0.32)) + 24;
   const repeat = Math.max(1, Math.ceil(window.innerWidth / (cardWidth * projects.length)));
   const half = Math.ceil(projects.length / 2);
   const lists = [projects, [...projects.slice(half), ...projects.slice(0, half)]];
@@ -115,6 +138,8 @@ function renderRows() {
     row.addEventListener("scroll", () => { if (!calm) row.scrollLeft = 0; });
     return row;
   }));
+  I18N.apply(rows);
+  fitCards();
 }
 
 renderRows();
@@ -136,6 +161,7 @@ pause.addEventListener("click", () => {
   const paused = rows.classList.toggle("paused");
   pause.setAttribute("aria-pressed", String(paused));
   pause.textContent = paused ? "تشغيل الحركة" : "إيقاف الحركة";
+  I18N.apply(pause);
 });
 
 const canvas = document.getElementById("circuit");
@@ -296,7 +322,48 @@ document.getElementById("brief").addEventListener("submit", event => {
   event.preventDefault();
   const data = new FormData(event.target);
   const idea = data.get("idea").trim();
-  const message = ["مرحبًا، أريد الاستفسار عن مشروع.", "النوع: " + data.get("type")];
-  if (idea) message.push("الفكرة: " + idea);
+  const message = [I18N.t("مرحبًا، أريد الاستفسار عن مشروع."), I18N.t("النوع") + ": " + data.get("type")];
+  if (idea) message.push(I18N.t("الفكرة") + ": " + idea);
   window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(message.join("\n")), "_blank", "noopener");
 });
+const langButton = document.getElementById("lang");
+const toast = document.getElementById("toast");
+let toastTimer;
+
+langButton.addEventListener("click", async () => {
+  if (langButton.getAttribute("aria-busy") === "true") return;
+  langButton.setAttribute("aria-busy", "true");
+  const done = await I18N.choose(I18N.lang === "ar" ? "en" : "ar");
+  langButton.removeAttribute("aria-busy");
+  if (done) return;
+  toast.textContent = "تعذرت الترجمة الآن، حاول مرة أخرى.";
+  toast.classList.add("visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("visible"), 3500);
+});
+
+document.addEventListener("mc:lang", event => {
+  const english = event.detail === "en";
+  const label = english ? "العربية" : "English";
+  langButton.querySelector("span").textContent = english ? "ع" : "EN";
+  langButton.setAttribute("aria-label", label);
+  langButton.title = label;
+  toast.classList.remove("visible");
+  setMenu(false);
+  fitCards();
+  drawCircuit();
+  markCurrent();
+});
+
+document.fonts?.ready.then(fitCards);
+document.fonts?.addEventListener("loadingdone", fitCards);
+
+I18N.start([
+  "تشغيل الحركة",
+  "إيقاف الحركة",
+  "المزيد",
+  "أقل",
+  "مرحبًا، أريد الاستفسار عن مشروع.",
+  "النوع",
+  "الفكرة"
+]);
